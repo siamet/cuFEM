@@ -1,0 +1,10 @@
+build/
+*.o
+*.a
+*.so
+*.exe
+.vscode/
+.idea/
+*.swp
+CMakeCache.txt
+CMakeFiles/
