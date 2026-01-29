@@ -24,10 +24,17 @@ namespace cuFEM {
 
     //Solver status
     struct SolverStatus {
-        bool converged;
-        int iterations;
-        Real residual;
-        Real time_seconds;
+        bool converged;          ///< Did the solver converge?
+        Index iterations;        ///< Number of iterations performed
+        Real initial_residual;   ///< Initial residual norm
+        Real final_residual;     ///< Final residual norm
+        Real relative_error;     ///< Final relative residual
+        Real time_seconds;       ///< Solve time in seconds
+
+        SolverStatus()
+            : converged(false), iterations(0),
+              initial_residual(0.0), final_residual(0.0),
+              relative_error(0.0), time_seconds(0.0) {}
     };
 
 } // namespace cuFEM

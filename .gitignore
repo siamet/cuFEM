@@ -5,6 +5,7 @@ build/
 *.exe
 .vscode/
 .idea/
+.cache
 *.swp
 CMakeCache.txt
 CMakeFiles/

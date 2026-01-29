@@ -36,6 +36,8 @@ add_library(cuFEM_lib
     mesh/MeshIO.cpp
     utils/Timer.cpp
     utils/Logger.cpp
+    assembly/Assembler.cpp
+    assembly/PoissonProblem.cpp
 )
 
 target_include_directories(cuFEM_lib PUBLIC

@@ -70,3 +70,71 @@ target_include_directories(test_mesh_io PRIVATE
 
 # Discover tests
 gtest_discover_tests(test_mesh_io)
+
+# Test executable for FEM module (shape functions, quadrature)
+add_executable(test_fem
+    unit/test_fem.cpp
+)
+
+target_link_libraries(test_fem
+    cuFEM_lib
+    GTest::gtest_main
+)
+
+target_include_directories(test_fem PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+# Discover tests
+gtest_discover_tests(test_fem)
+
+# Test executable for linear algebra (Vector, SparseMatrix)
+add_executable(test_linalg
+    unit/test_linalg.cpp
+)
+
+target_link_libraries(test_linalg
+    cuFEM_lib
+    GTest::gtest_main
+)
+
+target_include_directories(test_linalg PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+# Discover tests
+gtest_discover_tests(test_linalg)
+
+# Test executable for Conjugate Gradient solver
+add_executable(test_cg
+    unit/test_cg.cpp
+)
+
+target_link_libraries(test_cg
+    cuFEM_lib
+    GTest::gtest_main
+)
+
+target_include_directories(test_cg PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+# Discover tests
+gtest_discover_tests(test_cg)
+
+# Integration test for 2D Poisson solver
+add_executable(test_poisson_2d
+    integration/test_poisson_2d.cpp
+)
+
+target_link_libraries(test_poisson_2d
+    cuFEM_lib
+    GTest::gtest_main
+)
+
+target_include_directories(test_poisson_2d PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+# Discover tests
+gtest_discover_tests(test_poisson_2d)
